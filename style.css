@@ -1,0 +1,127 @@
+:root {
+  --forest: #183C32;
+  --forest-dark: #102A23;
+  --cream: #F5F1E8;
+  --gold: #C9A96A;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #E6E1D6;
+  background-image: radial-gradient(#d5cfc2 1px, transparent 1px);
+  background-size: 18px 18px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: #222826;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--cream);
+  position: relative;
+  box-shadow: 0 20px 60px rgba(16, 42, 35, 0.22);
+  overflow-x: hidden;
+}
+
+.vertical-ribbon-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.22em;
+}
+
+.arch-frame {
+  border-radius: 999px 999px 20px 20px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+body.is-editing [data-editable] {
+  outline: 1.5px dashed rgba(201, 169, 106, 0.85);
+  outline-offset: 3px;
+  border-radius: 6px;
+  transition: background-color 0.2s, outline-color 0.2s;
+  cursor: text;
+}
+
+body.is-editing [data-editable]:hover,
+body.is-editing [data-editable]:focus {
+  background-color: rgba(201, 169, 106, 0.14);
+  outline-color: #E15B97;
+}
+
+body.is-editing .arch-editable-ring {
+  outline: 2px dashed rgba(235, 195, 215, 0.9);
+  outline-offset: 5px;
+}
+
+body:not(.is-editing) .edit-only {
+  display: none !important;
+}
+
+body.guest-locked .host-only {
+  display: none !important;
+}
+
+.envelope-screen {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+.envelope-screen.opened {
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hiệu ứng hiện dần từng trang khi cuộn */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.tassel-sway {
+  transform-origin: top center;
+  animation: sway 3.4s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.music-spinning {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+  50% { transform: translateY(-6px) scale(1.2); opacity: 0.95; }
+}
+.sparkle-dot {
+  animation: floatSparkle 3s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 60, 50, 0.25);
+  border-radius: 99px;
+}
