@@ -4,7 +4,7 @@
   // =======================================================
   // Dán link nhạc MP3 trực tiếp của bạn vào dấu nháy bên dưới (VD: 'https://example.com/nhac-ky-yeu.mp3')
   // Hoặc đặt file nhạc cùng thư mục (VD: './nhac-ky-yeu.mp3') rồi điền './nhac-ky-yeu.mp3' vào đây:
-  const CUSTOM_MUSIC_URL = '';
+  const CUSTOM_MUSIC_URL = 'f:\Tải nguồn\dj\Ran B Music Team - Như Một Người Dưng _ Ran B Remix.m4a';
   // Số điện thoại nhận tin nhắn SMS lưu bút của bạn:
   const HOST_PHONE_NUMBER = '091638341';
   // =======================================================
